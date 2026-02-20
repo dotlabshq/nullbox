@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+
+  /* nullbox color palette */
+  --color-nb-bg: #0a0a0a;
+  --color-nb-surface: #111111;
+  --color-nb-border: #1e1e1e;
+  --color-nb-border-hover: #2a2a2a;
+  --color-nb-accent: #00d4aa;
+  --color-nb-accent-dim: rgba(0, 212, 170, 0.1);
+  --color-nb-accent-hover: #00ffcc;
+  --color-nb-text: #e8e8e8;
+  --color-nb-text-muted: #666666;
+  --color-nb-text-dim: #999999;
+  --color-nb-danger: #ff4444;
+  --color-nb-warning: #ffaa00;
+}
+
+/* ─── Base ─────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-nb-bg);
+  color: var(--color-nb-text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-nb-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-nb-border);
+  border-radius: 2px;
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 1.5px solid var(--color-nb-accent);
+  outline-offset: 2px;
+}
+
+/* ─── Animations ──────────────────────────────────────────────────────────────── */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0); }
+  50%       { box-shadow: 0 0 12px 2px rgba(0, 212, 170, 0.2); }
+}
+
+.animate-fade-up   { animation: fade-up 0.4s ease forwards; }
+.animate-fade-in   { animation: fade-in 0.3s ease forwards; }
+.animate-spin      { animation: spin 0.8s linear infinite; }
+.animate-delay-100 { animation-delay: 100ms; opacity: 0; }
+.animate-delay-200 { animation-delay: 200ms; opacity: 0; }
+.animate-delay-300 { animation-delay: 300ms; opacity: 0; }
