@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import GitHub from "next-auth/providers/github";
+import ZitadelProvider from "next-auth/providers/zitadel";
 
 /**
  * NextAuth v5 configuration.
@@ -11,6 +12,7 @@ import GitHub from "next-auth/providers/github";
  *          connect userId to file records in Redis.
  */
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  trustHost: true,
   providers: [
     // Google OAuth — enable by setting AUTH_GOOGLE_ID + AUTH_GOOGLE_SECRET
     ...(process.env.AUTH_GOOGLE_ID
@@ -31,6 +33,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           }),
         ]
       : []),
+
+    ...(process.env.AUTH_OIDC_CLIENT_ID
+      ? [
+          ZitadelProvider({
+            issuer: process.env.AUTH_OIDC_ISSUER,
+            clientId: process.env.AUTH_OIDC_CLIENT_ID,
+            clientSecret: process.env.AUTH_OIDC_CLIENT_SECRET!,
+          }),
+        ]
+      : []),      
 
     // Generic OIDC (Keycloak, Okta, Azure AD, etc.)
     // Uncomment and configure for Phase 3 enterprise SSO

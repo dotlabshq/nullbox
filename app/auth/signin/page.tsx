@@ -1,5 +1,9 @@
-import { signIn } from "@/lib/auth";
 import { Header } from "@/components/header";
+import {
+  signInWithGoogle,
+  signInWithGitHub,
+  signInWithZitadel,
+} from "./actions";
 
 export default function SignInPage() {
   const hasGoogle = !!process.env.AUTH_GOOGLE_ID;
@@ -39,12 +43,7 @@ export default function SignInPage() {
 
           <div className="space-y-3">
             {hasGoogle && (
-              <form
-                action={async () => {
-                  "use server";
-                  await signIn("google");
-                }}
-              >
+              <form action={signInWithGoogle}>
                 <button
                   type="submit"
                   className="w-full border border-[#1e1e1e] hover:border-[#2a2a2a] text-nb-text-dim hover:text-nb-text font-mono text-xs py-3 rounded-sm transition-colors"
@@ -55,12 +54,7 @@ export default function SignInPage() {
             )}
 
             {hasGithub && (
-              <form
-                action={async () => {
-                  "use server";
-                  await signIn("github");
-                }}
-              >
+              <form action={signInWithGitHub}>
                 <button
                   type="submit"
                   className="w-full border border-[#1e1e1e] hover:border-[#2a2a2a] text-nb-text-dim hover:text-nb-text font-mono text-xs py-3 rounded-sm transition-colors"
@@ -71,12 +65,7 @@ export default function SignInPage() {
             )}
 
             {hasOidc && (
-              <form
-                action={async () => {
-                  "use server";
-                  await signIn("oidc");
-                }}
-              >
+              <form action={signInWithZitadel}>
                 <button
                   type="submit"
                   className="w-full border border-[#1e1e1e] hover:border-[#2a2a2a] text-nb-text-dim hover:text-nb-text font-mono text-xs py-3 rounded-sm transition-colors"
